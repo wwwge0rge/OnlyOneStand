@@ -7,7 +7,7 @@ func get_input():
 	var input_direction = Input.get_vector("Left","Right","Up","Down")
 	velocity = input_direction * SPEED
 
-func _physics_process(delta):
+func _physics_process(_delta):
 	# Check to see if character is running or idle
 	if velocity.length() > 0:
 		$AnimatedSprite2D.play("walk")

@@ -133,6 +133,7 @@ size = Vector2(17, 27)
 
 [node name="Samurai" type="CharacterBody2D" unique_id=630314487]
 scale = Vector2(2, 2)
+collision_layer = 2
 script = ExtResource("1_1yf1h")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1843977921]
@@ -140,6 +141,7 @@ sprite_frames = SubResource("SpriteFrames_t6a4p")
 animation = &"idle"
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1853137678]
+zoom = Vector2(2, 2)
 position_smoothing_enabled = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=508125693]
