@@ -7,6 +7,22 @@
 radius = 4.0
 height = 26.5
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_n2yf0"]
+atlas = ExtResource("2_n2yf0")
+region = Rect2(0, 128, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dxtcy"]
+atlas = ExtResource("2_n2yf0")
+region = Rect2(0, 192, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8l2yf"]
+atlas = ExtResource("2_n2yf0")
+region = Rect2(64, 192, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_54pmx"]
+atlas = ExtResource("2_n2yf0")
+region = Rect2(128, 192, 64, 64)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_1kda1"]
 atlas = ExtResource("2_n2yf0")
 region = Rect2(0, 0, 64, 64)
@@ -75,6 +91,23 @@ region = Rect2(448, 64, 64, 64)
 animations = [{
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_n2yf0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dxtcy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8l2yf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_54pmx")
+}],
+"loop": 0,
+"name": &"attack",
+"speed": 15.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_1kda1")
 }, {
 "duration": 1.0,
@@ -132,6 +165,9 @@ animations = [{
 "speed": 10.0
 }]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_t6a4p"]
+size = Vector2(15.5, 25.5)
+
 [node name="Samurai" type="CharacterBody2D" unique_id=630314487]
 scale = Vector2(2, 2)
 collision_layer = 2
@@ -143,8 +179,18 @@ shape = SubResource("CapsuleShape2D_n2yf0")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1843977921]
 sprite_frames = SubResource("SpriteFrames_t6a4p")
-animation = &"idle"
+animation = &"attack"
+frame = 1
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1853137678]
 zoom = Vector2(2, 2)
 position_smoothing_enabled = true
+
+[node name="AttackArea" type="Area2D" parent="." unique_id=759657362]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackArea" unique_id=2070609118]
+position = Vector2(19.25, 3.25)
+shape = SubResource("RectangleShape2D_t6a4p")
+disabled = true
+
+[connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]

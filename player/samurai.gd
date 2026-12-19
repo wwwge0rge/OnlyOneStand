@@ -1,7 +1,7 @@
 extends CharacterBody2D
 
 const SPEED = 300.0
-
+var isAttacking = false
 
 func get_input():
 	var input_direction = Input.get_vector("Left","Right","Up","Down")
@@ -9,18 +9,31 @@ func get_input():
 
 func _physics_process(_delta):
 	# Check to see if character is running or idle
-	if velocity.length() > 0:
+	if velocity.length() > 0 && isAttacking == false:
 		$AnimatedSprite2D.play("walk")
-	else:
+	if velocity.length() == 0 && isAttacking == false:
 		$AnimatedSprite2D.play("idle")
 	
 	# Flip animation depending on direction
 	if velocity.x !=0:
 		if velocity.x > 0:
 			$AnimatedSprite2D.flip_h = false
+			$AttackArea/CollisionShape2D.position.x = 20
 		else:
 			$AnimatedSprite2D.flip_h = true
+			$AttackArea/CollisionShape2D.position.x = -20
+	
+	if Input.is_action_just_pressed("Attack"):
+		$AttackArea/CollisionShape2D.disabled = false
+		$AnimatedSprite2D.play("attack")
+		isAttacking = true
 	
 	# Check for direction to move
 	get_input()
 	move_and_slide()
+
+
+func _on_animated_sprite_2d_animation_finished():
+	if $AnimatedSprite2D.animation == "attack":
+		$AttackArea/CollisionShape2D.disabled = true
+		isAttacking = false
