@@ -1,7 +1,10 @@
 [gd_scene format=3 uid="uid://cq0tbd18wqn1q"]
 
 [ext_resource type="Script" uid="uid://dgxop6aqu65v7" path="res://enemies/basic_enemy.gd" id="1_6ofcp"]
-[ext_resource type="Texture2D" uid="uid://bj86xbhjjmttm" path="res://2D Pixel Dungeon Asset Pack/character and tileset/Dungeon_Character.png" id="1_ubayq"]
+[ext_resource type="Texture2D" uid="uid://cb886u62u5sf4" path="res://2D Pixel Dungeon Asset Pack/Character_animation/monsters_idle/skeleton1/v2/skeleton_v2_1.png" id="3_8e1o5"]
+[ext_resource type="Texture2D" uid="uid://baspi5b8yi2kq" path="res://2D Pixel Dungeon Asset Pack/Character_animation/monsters_idle/skeleton1/v2/skeleton_v2_2.png" id="4_li0g8"]
+[ext_resource type="Texture2D" uid="uid://bjr13465w2doh" path="res://2D Pixel Dungeon Asset Pack/Character_animation/monsters_idle/skeleton1/v2/skeleton_v2_3.png" id="5_blsll"]
+[ext_resource type="Texture2D" uid="uid://7yglgjb8112j" path="res://2D Pixel Dungeon Asset Pack/Character_animation/monsters_idle/skeleton1/v2/skeleton_v2_4.png" id="6_otc15"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4opa"]
 size = Vector2(15, 16)
@@ -11,6 +14,26 @@ radius = 58.502136
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_flt2l"]
 size = Vector2(15, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g4opa"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_8e1o5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_li0g8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_blsll")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_otc15")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 4.0
+}]
 
 [node name="BasicEnemy" type="CharacterBody2D" unique_id=221355594]
 scale = Vector2(2, 2)
@@ -36,12 +59,10 @@ collision_mask = 2
 position = Vector2(0.5, 0)
 shape = SubResource("RectangleShape2D_flt2l")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1166655142]
-position = Vector2(0.25, 0)
-scale = Vector2(1.0333333, 1)
-texture = ExtResource("1_ubayq")
-region_enabled = true
-region_rect = Rect2(80.04469, 47.471, 15.865311, 16)
+[node name="BasicEnemyAnimation" type="AnimatedSprite2D" parent="." unique_id=1354879935]
+position = Vector2(1.5, -0.5)
+sprite_frames = SubResource("SpriteFrames_g4opa")
+frame_progress = 0.5915742
 
 [connection signal="body_entered" from="Detection_area" to="." method="_on_detection_area_body_entered"]
 [connection signal="body_exited" from="Detection_area" to="." method="_on_detection_area_body_exited"]

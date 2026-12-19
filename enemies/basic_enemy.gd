@@ -9,6 +9,7 @@ var direction
 
 
 func _physics_process(delta: float) -> void:
+	$BasicEnemyAnimation.play()
 	if InEnemyRange:
 		direction = (player_node.global_position-global_position).normalized()
 	else:
@@ -18,9 +19,9 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	
 	if direction.x > 0:
-		$Sprite2D.flip_h = false
+		$BasicEnemyAnimation.flip_h = false
 	else:
-		$Sprite2D.flip_h = true
+		$BasicEnemyAnimation.flip_h = true
 
 
 func _on_detection_area_body_entered(body: Node2D) -> void:
