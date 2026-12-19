@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://cq0tbd18wqn1q"]
+
+[ext_resource type="Script" uid="uid://dgxop6aqu65v7" path="res://enemies/basic_enemy.gd" id="1_6ofcp"]
+[ext_resource type="Texture2D" uid="uid://bj86xbhjjmttm" path="res://2D Pixel Dungeon Asset Pack/character and tileset/Dungeon_Character.png" id="1_ubayq"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_flt2l"]
+radius = 58.502136
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_flt2l"]
+size = Vector2(15, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4opa"]
+
+[node name="BasicEnemy" type="CharacterBody2D" unique_id=221355594]
+scale = Vector2(2, 2)
+collision_layer = 0
+script = ExtResource("1_6ofcp")
+
+[node name="Detection_area" type="Area2D" parent="." unique_id=589083387]
+collision_layer = 4
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Detection_area" unique_id=1987966692]
+shape = SubResource("CircleShape2D_flt2l")
+
+[node name="hitbox attack" type="Area2D" parent="." unique_id=2046511886]
+collision_layer = 4
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="hitbox attack" unique_id=277107588]
+position = Vector2(0.5, 0)
+shape = SubResource("RectangleShape2D_flt2l")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1166655142]
+position = Vector2(0.25, 0)
+scale = Vector2(1.0333333, 1)
+texture = ExtResource("1_ubayq")
+region_enabled = true
+region_rect = Rect2(80.04469, 47.471, 15.865311, 16)
+
+[node name="enemy hitbox" type="Area2D" parent="." unique_id=1175514846]
+collision_layer = 4
+collision_mask = 11
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="enemy hitbox" unique_id=1845434584]
+shape = SubResource("RectangleShape2D_g4opa")
+
+[connection signal="body_entered" from="Detection_area" to="." method="_on_detection_area_body_entered"]
+[connection signal="body_exited" from="Detection_area" to="." method="_on_detection_area_body_exited"]
+[connection signal="body_entered" from="hitbox attack" to="." method="_on_hitbox_attack_body_entered"]
