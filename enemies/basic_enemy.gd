@@ -45,5 +45,7 @@ func _on_hitbox_attack_body_entered(body: Node2D) -> void:
 
 func gotHit():
 	print("gotten hit")
-	currentHealth-=damage
+	currentHealth-=GlobalVar.PlayerDamage
 	print(currentHealth)
+	if currentHealth<=0:
+		queue_free()

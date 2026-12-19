@@ -2,8 +2,15 @@ extends Node
 
 
 
-var PlayerDamage:int=10
+var PlayerBaseDamage:int=10
 var PlayerMaxHealth:int=100
 var PlayerCurrentHealth:int
 var PlayerCritDamage:float=1.5
 var PlayerCritRate:float=0
+
+
+func calculate_damage(base_damage: int, PlayerCritRate: float, PlayerCritDamage: float) -> float:
+	var is_crit := randf() < PlayerCritRate
+	if is_crit:
+		return int(base_damage * (PlayerCritDamage))
+	return base_damage
