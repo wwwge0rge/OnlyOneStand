@@ -54,5 +54,19 @@ position = Vector2(1.5, -0.5)
 sprite_frames = SubResource("SpriteFrames_g4opa")
 frame_progress = 0.5915742
 
+[node name="hitboxDetection" type="Area2D" parent="." unique_id=850212998]
+collision_layer = 4
+collision_mask = 11
+
+[node name="EnemyHitBox" type="CollisionShape2D" parent="hitboxDetection" unique_id=180148751]
+position = Vector2(0.5, 0)
+shape = SubResource("RectangleShape2D_g4opa")
+
+[node name="Timer" type="Timer" parent="." unique_id=271016096]
+wait_time = 0.67
+
 [connection signal="body_entered" from="Detection_area" to="." method="_on_detection_area_body_entered"]
 [connection signal="body_exited" from="Detection_area" to="." method="_on_detection_area_body_exited"]
+[connection signal="body_entered" from="hitboxDetection" to="." method="_on_hitbox_detection_body_entered"]
+[connection signal="body_exited" from="hitboxDetection" to="." method="_on_hitbox_detection_body_exited"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

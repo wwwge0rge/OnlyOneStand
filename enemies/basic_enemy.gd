@@ -2,7 +2,8 @@ extends CharacterBody2D
 @onready var target_body: StaticBody2D = get_parent().get_parent().get_node_or_null("Totem") as StaticBody2D
 @onready var player_node:CharacterBody2D=get_parent().get_parent().get_node("Samurai")
 
-
+var damage=2
+var player_in_hitbox:bool=false
 var speed:float = 60
 var InEnemyRange:bool=false 
 var direction 
@@ -38,13 +39,30 @@ func _on_detection_area_body_exited(body: Node2D) -> void:
 
 
 
-func _on_hitbox_attack_body_entered(body: Node2D) -> void:
-	if(body==player_node):
-		print("enemy attack")
-
 func gotHit(damage):
 	print("gotten hit")
 	currentHealth-=damage
 	print(currentHealth)
 	if currentHealth<=0:
 		queue_free()
+
+
+func _on_hitbox_detection_body_entered(body: Node2D) -> void:
+	if body == player_node:
+		player_in_hitbox = true
+		attack(body,damage)
+		$Timer.start()
+
+func _on_hitbox_detection_body_exited(body: Node2D) -> void:
+	if body == player_node:
+		player_in_hitbox = false
+		$Timer.stop()
+
+func _on_timer_timeout() -> void:
+	if player_in_hitbox:
+		attack(player_node,damage)
+
+func attack(body,dmg) -> void:
+	print("enemy attack")
+	body.playerGotHit(dmg)
+	

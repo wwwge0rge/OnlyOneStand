@@ -4,7 +4,7 @@ extends Node
 
 var PlayerBaseDamage:int=10
 var PlayerMaxHealth:int=100
-var PlayerCurrentHealth:int
+var PlayerCurrentHealth:int=PlayerMaxHealth
 var PlayerCritDamage:float=1.5
 var PlayerCritRate:float=0.01
 
