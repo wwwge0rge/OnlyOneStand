@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://b44s8xmc8rtod"]
 
 [ext_resource type="Texture2D" uid="uid://ckkau57w524o2" path="res://2D Pixel Dungeon Asset Pack/character and tileset/Dungeon_Tileset.png" id="1_w2twt"]
+[ext_resource type="PackedScene" uid="uid://d117k52dsd8jx" path="res://player/samurai.tscn" id="2_pw63i"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4opa"]
 size = Vector2(640, 320)
@@ -239,3 +240,5 @@ layer_1/tile_data = PackedInt32Array(131078, 327680, 3, 65542, 327680, 3, 6, 655
 scale = Vector2(3, 3)
 tile_set = SubResource("TileSet_m5rqy")
 format = 2
+
+[node name="Samurai" parent="." unique_id=630314487 instance=ExtResource("2_pw63i")]
