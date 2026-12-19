@@ -3,6 +3,10 @@
 [ext_resource type="Script" uid="uid://wgxmfaq77ior" path="res://player/samurai.gd" id="1_1yf1h"]
 [ext_resource type="Texture2D" uid="uid://djm2dy4uf4oxs" path="res://DarkSamurai (64x64).png" id="2_n2yf0"]
 
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_n2yf0"]
+radius = 4.0
+height = 26.5
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_1kda1"]
 atlas = ExtResource("2_n2yf0")
 region = Rect2(0, 0, 64, 64)
@@ -128,13 +132,14 @@ animations = [{
 "speed": 10.0
 }]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_t6a4p"]
-size = Vector2(17, 27)
-
 [node name="Samurai" type="CharacterBody2D" unique_id=630314487]
 scale = Vector2(2, 2)
 collision_layer = 2
 script = ExtResource("1_1yf1h")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=508125693]
+position = Vector2(0, 3.5)
+shape = SubResource("CapsuleShape2D_n2yf0")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1843977921]
 sprite_frames = SubResource("SpriteFrames_t6a4p")
@@ -143,7 +148,3 @@ animation = &"idle"
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1853137678]
 zoom = Vector2(2, 2)
 position_smoothing_enabled = true
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=508125693]
-position = Vector2(1, 2.5)
-shape = SubResource("RectangleShape2D_t6a4p")
