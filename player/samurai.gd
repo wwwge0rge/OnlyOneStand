@@ -45,5 +45,6 @@ func _on_animated_sprite_2d_animation_finished():
 
 
 func _on_attack_area_body_entered(body: Node2D) -> void:
+		var damage=GlobalVar.PlayerFinalDamage
 		if (isAttacking==true and body.has_method("gotHit")):
-			body.gotHit()
+			body.gotHit(damage)

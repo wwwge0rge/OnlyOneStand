@@ -2,7 +2,6 @@ extends CharacterBody2D
 @onready var target_body: StaticBody2D = get_parent().get_parent().get_node_or_null("Totem") as StaticBody2D
 @onready var player_node:CharacterBody2D=get_parent().get_parent().get_node("Samurai")
 
-var damage=5#make this global later
 
 var speed:float = 60
 var InEnemyRange:bool=false 
@@ -43,9 +42,9 @@ func _on_hitbox_attack_body_entered(body: Node2D) -> void:
 	if(body==player_node):
 		print("enemy attack")
 
-func gotHit():
+func gotHit(damage):
 	print("gotten hit")
-	currentHealth-=GlobalVar.PlayerDamage
+	currentHealth-=damage
 	print(currentHealth)
 	if currentHealth<=0:
 		queue_free()
