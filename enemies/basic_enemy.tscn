@@ -12,9 +12,6 @@ size = Vector2(15, 16)
 [sub_resource type="CircleShape2D" id="CircleShape2D_flt2l"]
 radius = 58.502136
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_flt2l"]
-size = Vector2(15, 16)
-
 [sub_resource type="SpriteFrames" id="SpriteFrames_g4opa"]
 animations = [{
 "frames": [{
@@ -37,7 +34,8 @@ animations = [{
 
 [node name="BasicEnemy" type="CharacterBody2D" unique_id=221355594]
 scale = Vector2(2, 2)
-collision_layer = 0
+collision_layer = 4
+collision_mask = 13
 script = ExtResource("1_6ofcp")
 
 [node name="EnemyHitBox" type="CollisionShape2D" parent="." unique_id=1845434584]
@@ -51,14 +49,6 @@ collision_mask = 3
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Detection_area" unique_id=1987966692]
 shape = SubResource("CircleShape2D_flt2l")
 
-[node name="hitbox attack" type="Area2D" parent="." unique_id=2046511886]
-collision_layer = 12
-collision_mask = 2
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="hitbox attack" unique_id=277107588]
-position = Vector2(0.5, 0)
-shape = SubResource("RectangleShape2D_flt2l")
-
 [node name="BasicEnemyAnimation" type="AnimatedSprite2D" parent="." unique_id=1354879935]
 position = Vector2(1.5, -0.5)
 sprite_frames = SubResource("SpriteFrames_g4opa")
@@ -66,5 +56,3 @@ frame_progress = 0.5915742
 
 [connection signal="body_entered" from="Detection_area" to="." method="_on_detection_area_body_entered"]
 [connection signal="body_exited" from="Detection_area" to="." method="_on_detection_area_body_exited"]
-[connection signal="area_shape_entered" from="hitbox attack" to="." method="_on_hitbox_attack_area_shape_entered"]
-[connection signal="body_entered" from="hitbox attack" to="." method="_on_hitbox_attack_body_entered"]

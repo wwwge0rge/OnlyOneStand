@@ -1,12 +1,14 @@
 extends CharacterBody2D
-@onready var target_body: StaticBody2D = get_parent().get_node_or_null("Totem") as StaticBody2D
-@onready var player_node:CharacterBody2D=get_parent().get_node("Samurai")
+@onready var target_body: StaticBody2D = get_parent().get_parent().get_node_or_null("Totem") as StaticBody2D
+@onready var player_node:CharacterBody2D=get_parent().get_parent().get_node("Samurai")
 
+var damage=5#make this global later
 
 var speed:float = 60
 var InEnemyRange:bool=false 
 var direction 
-
+var maxHealth=100
+var currentHealth=maxHealth
 
 func _physics_process(delta: float) -> void:
 	$BasicEnemyAnimation.play()
@@ -40,3 +42,8 @@ func _on_detection_area_body_exited(body: Node2D) -> void:
 func _on_hitbox_attack_body_entered(body: Node2D) -> void:
 	if(body==player_node):
 		print("enemy attack")
+
+func gotHit():
+	print("gotten hit")
+	currentHealth-=damage
+	print(currentHealth)

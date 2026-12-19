@@ -271,5 +271,9 @@ scale = Vector2(2, 2)
 [node name="Samurai" parent="." unique_id=630314487 instance=ExtResource("2_pw63i")]
 position = Vector2(-108, -11)
 
-[node name="BasicEnemy" parent="." unique_id=221355594 instance=ExtResource("3_7ykc4")]
+[node name="Enemies" type="Node2D" parent="." unique_id=2123623359]
 position = Vector2(234, 8)
+scale = Vector2(2, 2)
+
+[node name="BasicEnemy" parent="Enemies" unique_id=221355594 instance=ExtResource("3_7ykc4")]
+scale = Vector2(1, 1)

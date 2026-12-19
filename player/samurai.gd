@@ -41,3 +41,9 @@ func _on_animated_sprite_2d_animation_finished():
 	if $AnimatedSprite2D.animation == "attack":
 		$AttackArea/CollisionShape2D.disabled = true
 		isAttacking = false
+
+
+
+func _on_attack_area_body_entered(body: Node2D) -> void:
+		if (isAttacking==true and body.has_method("gotHit")):
+			body.gotHit()
