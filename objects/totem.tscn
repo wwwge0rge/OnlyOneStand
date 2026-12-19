@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://bojqxfbx6xp0x"]
+
+[ext_resource type="Texture2D" uid="uid://ckkau57w524o2" path="res://2D Pixel Dungeon Asset Pack/character and tileset/Dungeon_Tileset.png" id="1_8w1xq"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_flt2l"]
+size = Vector2(14.75, 10.25)
+
+[node name="Totem" type="StaticBody2D" unique_id=248730043]
+collision_mask = 30
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1858600547]
+position = Vector2(-0.375, 2.125)
+shape = SubResource("RectangleShape2D_flt2l")
+
+[node name="DungeonTileset" type="Sprite2D" parent="." unique_id=497687955]
+position = Vector2(0, 1)
+texture = ExtResource("1_8w1xq")
+region_enabled = true
+region_rect = Rect2(48, 128, 16, 16)
+
+[node name="DungeonTileset2" type="Sprite2D" parent="." unique_id=99319939]
+position = Vector2(0, -11)
+texture = ExtResource("1_8w1xq")
+region_enabled = true
+region_rect = Rect2(96, 128, 16, 16)

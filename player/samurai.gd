@@ -1,13 +1,15 @@
 extends CharacterBody2D
-
 const SPEED = 300.0
 var isAttacking = false
+
+
 
 func get_input():
 	var input_direction = Input.get_vector("Left","Right","Up","Down")
 	velocity = input_direction * SPEED
 
 func _physics_process(_delta):
+
 	# Check to see if character is running or idle
 	if velocity.length() > 0 && isAttacking == false:
 		$AnimatedSprite2D.play("walk")
@@ -31,6 +33,8 @@ func _physics_process(_delta):
 	# Check for direction to move
 	get_input()
 	move_and_slide()
+	
+	
 
 
 func _on_animated_sprite_2d_animation_finished():

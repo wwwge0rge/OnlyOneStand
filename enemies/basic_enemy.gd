@@ -1,19 +1,26 @@
 extends CharacterBody2D
-
+@onready var target_body: StaticBody2D = get_parent().get_node_or_null("Totem") as StaticBody2D
 @onready var player_node:CharacterBody2D=get_parent().get_node("Samurai")
+
 
 var speed:float = 60
 var InEnemyRange:bool=false 
+var direction 
+
 
 func _physics_process(delta: float) -> void:
 	if InEnemyRange:
-		var direction = (player_node.global_position-global_position).normalized()
-		velocity =lerp(velocity ,direction *speed ,8.5*delta) 
-		move_and_slide()
-		if direction.x > 0:
-			$Sprite2D.flip_h = false
-		else:
-			$Sprite2D.flip_h = true
+		direction = (player_node.global_position-global_position).normalized()
+	else:
+		direction = (target_body.global_position-global_position).normalized()
+	velocity =lerp(velocity ,direction *speed ,8.5*delta) 
+	
+	move_and_slide()
+	
+	if direction.x > 0:
+		$Sprite2D.flip_h = false
+	else:
+		$Sprite2D.flip_h = true
 
 
 func _on_detection_area_body_entered(body: Node2D) -> void:
