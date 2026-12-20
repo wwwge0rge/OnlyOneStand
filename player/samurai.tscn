@@ -2,6 +2,10 @@
 
 [ext_resource type="Script" uid="uid://wgxmfaq77ior" path="res://player/samurai.gd" id="1_1yf1h"]
 [ext_resource type="Texture2D" uid="uid://djm2dy4uf4oxs" path="res://DarkSamurai (64x64).png" id="2_n2yf0"]
+[ext_resource type="AudioStream" uid="uid://o6yd440sn1lj" path="res://sfx/samuraiattack.wav" id="3_1kda1"]
+[ext_resource type="AudioStream" uid="uid://28t7hjprwpei" path="res://sfx/samuraifootsteps.wav" id="4_tmstu"]
+[ext_resource type="AudioStream" uid="uid://bvt0hbf1e4cao" path="res://sfx/samuraideath.wav" id="5_2f4ou"]
+[ext_resource type="AudioStream" uid="uid://c1eik1ci7nlwm" path="res://sfx/samuraihit.wav" id="6_nxva5"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_n2yf0"]
 radius = 4.0
@@ -274,6 +278,7 @@ size = Vector2(15.5, 25.5)
 [node name="Samurai" type="CharacterBody2D" unique_id=630314487]
 scale = Vector2(2, 2)
 collision_layer = 2
+collision_mask = 5
 script = ExtResource("1_1yf1h")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=508125693]
@@ -306,6 +311,25 @@ region_rect = Rect2(64, 384, 64, 64)
 
 [node name="Timer" type="Timer" parent="." unique_id=1138035176]
 wait_time = 0.2
+
+[node name="SFX" type="Node2D" parent="." unique_id=525990558]
+
+[node name="AttackSFX" type="AudioStreamPlayer2D" parent="SFX" unique_id=29022963]
+stream = ExtResource("3_1kda1")
+volume_db = -20.0
+pitch_scale = 0.75
+attenuation = 4.594797
+
+[node name="FootstepsSFX" type="AudioStreamPlayer2D" parent="SFX" unique_id=734532129]
+stream = ExtResource("4_tmstu")
+volume_db = -20.0
+
+[node name="DeathSFX" type="AudioStreamPlayer2D" parent="SFX" unique_id=1134008188]
+stream = ExtResource("5_2f4ou")
+
+[node name="HitSFX" type="AudioStreamPlayer2D" parent="SFX" unique_id=807289958]
+stream = ExtResource("6_nxva5")
+volume_db = -25.0
 
 [connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
 [connection signal="body_entered" from="AttackArea" to="." method="_on_attack_area_body_entered"]

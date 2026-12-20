@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://d3uosrg4n05t1" path="res://Buttons/Button.png" id="3_8ln24"]
 [ext_resource type="Texture2D" uid="uid://0egva3u22kmm" path="res://Buttons/Pressed.png" id="4_rtw2f"]
 [ext_resource type="Texture2D" uid="uid://cspekmqpint4p" path="res://Buttons/Hover.png" id="5_oa1go"]
+[ext_resource type="AudioStream" uid="uid://8cwxuwkrlibw" path="res://sfx/MenuMusic.mp3" id="7_oa1go"]
 
 [node name="MainMenu" type="Control" unique_id=281637]
 layout_mode = 3
@@ -148,6 +149,12 @@ theme_override_fonts/font = ExtResource("2_ekxnf")
 theme_override_font_sizes/font_size = 64
 text = "Stand"
 horizontal_alignment = 1
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1285474600]
+stream = ExtResource("7_oa1go")
+volume_db = -20.0
+autoplay = true
+bus = &"Music"
 
 [connection signal="pressed" from="Buttons/PlayButton" to="." method="_on_play_button_pressed"]
 [connection signal="pressed" from="Buttons/SettingsButton" to="." method="_on_settings_button_pressed"]

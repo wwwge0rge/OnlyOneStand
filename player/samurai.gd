@@ -2,6 +2,9 @@ extends CharacterBody2D
 
 @onready var enemies: Node2D = $"../Enemies"
 
+@export var footstep_interval: float = 0.35
+var footstep_timer: float = 0.0
+
 const SPEED = 300.0
 var isAttacking = false
 var isDead = false
@@ -15,9 +18,16 @@ func _physics_process(_delta):
 	if isDead: return
 	
 	# Check to see if character is running or idle
-	if velocity.length() > 0 && isAttacking == false:
+	if velocity.length() > 0 and not isAttacking:
 		$AnimatedSprite2D.play("walk")
-	if velocity.length() == 0 && isAttacking == false:
+		footstep_timer -= _delta
+		if footstep_timer <= 0:
+			$SFX/FootstepsSFX.play()
+			footstep_timer = footstep_interval
+	else:
+		footstep_timer = 0.0
+			
+	if velocity.length() == 0 and not isAttacking:
 		$AnimatedSprite2D.play("idle")
 	
 	# Flip animation depending on direction
@@ -31,9 +41,10 @@ func _physics_process(_delta):
 			$TookDamageSprite.flip_h = true
 			$AttackArea/CollisionShape2D.position.x = -20
 	
-	if Input.is_action_just_pressed("Attack"):
+	if Input.is_action_just_pressed("Attack") and not isAttacking:
 		$AttackArea/CollisionShape2D.disabled = false
 		$AnimatedSprite2D.play("attack")
+		$SFX/AttackSFX.play()
 		isAttacking = true
 	
 	# Check for direction to move
@@ -52,6 +63,7 @@ func _on_animated_sprite_2d_animation_finished():
 		$"../UpgradeMenu".open_menu()
 
 func playerGotHit(dmg):
+	$SFX/HitSFX.play()
 	$AnimatedSprite2D.visible=false
 	$TookDamageSprite.visible=true
 	$Timer.start()
@@ -75,6 +87,7 @@ func die():
 	velocity = Vector2.ZERO
 	isDead = true
 	$AnimatedSprite2D.play("death")
+	$SFX/DeathSFX.play()
 	
 	for enemy in enemies.get_children():
-		enemy.queue_free()
+		enemy.die()

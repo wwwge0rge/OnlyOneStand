@@ -1,0 +1,12 @@
+Models/Sprites
+Map Assets - by Pixel_Poem (https://pixel-poem.itch.io/dungeon-assetpuck)
+Samurai Model - by AimMaga (https://aimmaga.itch.io/darksamurai)
+Skeleton Model - by Jesse Munguia (https://jesse-m.itch.io/skeleton-pack)
+Warrior Model - by CreativeKind (https://creativekind.itch.io/nightborne-warrior)
+Main Menu Art - by a friend (Fanart)
+UI - by TheFebrurian
+
+Sound Effects/Music
+Main Menu Music - by HarumachiMusic(https://pixabay.com/de/music/moderne-klassische-broken-mirrors-dark-ambient-piano-179300/)
+Game Music - by TuneTank (https://pixabay.com/music/world-japan-background-349595/)
+All other sound effects - by untamedpixels (https://untamedpixels.itch.io/gamesoundeffects)

@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://bwstfhrm38vjj"]
+
+[ext_resource type="Script" uid="uid://c8ngx7kvwb1dh" path="res://scenes/settings_page.gd" id="1_wtuay"]
+
+[node name="SettingsPage" type="Control" unique_id=1123754498]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_wtuay")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1641659754]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1343038186]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Panel" type="Panel" parent="." unique_id=1026661431]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel" unique_id=333576105]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Title" type="Label" parent="Panel/VBoxContainer" unique_id=1704874384]
+layout_mode = 2
+
+[node name="MasterSlider" type="HSlider" parent="Panel/VBoxContainer" unique_id=895810164]
+layout_mode = 2
+
+[node name="MusicSlider" type="HSlider" parent="Panel/VBoxContainer" unique_id=183528099]
+layout_mode = 2
+
+[node name="SFXSlider" type="HSlider" parent="Panel/VBoxContainer" unique_id=1599797406]
+layout_mode = 2
+
+[node name="FullscreenToggle" type="CheckButton" parent="Panel/VBoxContainer" unique_id=1248143980]
+layout_mode = 2
+
+[node name="BackButton" type="Button" parent="Panel/VBoxContainer" unique_id=351670325]
+layout_mode = 2
