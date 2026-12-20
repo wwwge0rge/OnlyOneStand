@@ -1,0 +1,619 @@
+[gd_scene format=3 uid="uid://br6xgulyf7ks8"]
+
+[ext_resource type="Texture2D" uid="uid://ckkau57w524o2" path="res://2D Pixel Dungeon Asset Pack/character and tileset/Dungeon_Tileset.png" id="1_2r8qc"]
+[ext_resource type="PackedScene" uid="uid://bojqxfbx6xp0x" path="res://objects/totem.tscn" id="3_wjajp"]
+[ext_resource type="PackedScene" uid="uid://cq0tbd18wqn1q" path="res://enemies/basic_enemy.tscn" id="4_fhinn"]
+[ext_resource type="Texture2D" uid="uid://dcxhqi36u1f0s" path="res://Healthbar/Empty Sword.png" id="5_3crxd"]
+[ext_resource type="Texture2D" uid="uid://b6y7fnv1qhyj6" path="res://Healthbar/Full Progress.png" id="6_yqwjn"]
+[ext_resource type="Script" uid="uid://b5pabmtddq5e7" path="res://Healthbar/health_bar.gd" id="7_3t8ta"]
+[ext_resource type="Script" uid="uid://cs32sw3vowe5d" path="res://scenes/escape_menu_overlay.gd" id="8_0mc3j"]
+[ext_resource type="Texture2D" uid="uid://d3uosrg4n05t1" path="res://Buttons/Button.png" id="9_b2t02"]
+[ext_resource type="Texture2D" uid="uid://0egva3u22kmm" path="res://Buttons/Pressed.png" id="10_8xnvn"]
+[ext_resource type="Texture2D" uid="uid://cspekmqpint4p" path="res://Buttons/Hover.png" id="11_o7x4o"]
+[ext_resource type="FontFile" uid="uid://b0fqmwwj2b2rw" path="res://Alkhemikal.ttf" id="12_r1wo0"]
+[ext_resource type="Script" uid="uid://jvbblg45i2v1" path="res://scenes/upgrade_menu.gd" id="13_h6x66"]
+[ext_resource type="Texture2D" uid="uid://c8anw4mqlibx" path="res://Upgrades/AttackUpgrade.png" id="14_0bc0m"]
+[ext_resource type="Texture2D" uid="uid://cxuansdf3boar" path="res://Upgrades/AttackUpgradePressed.png" id="15_wx7uu"]
+[ext_resource type="Texture2D" uid="uid://bc2860hhxlv5g" path="res://Upgrades/AttackUpgradeHover.png" id="16_h2e8y"]
+[ext_resource type="Texture2D" uid="uid://ckkj2ndw8fo42" path="res://Upgrades/HealthUpgrade.png" id="17_6s31h"]
+[ext_resource type="Texture2D" uid="uid://dgyvgc1yeqm2h" path="res://Upgrades/HealthUpgradePressed.png" id="18_b8ep8"]
+[ext_resource type="Texture2D" uid="uid://cp7ro7w7dcs2e" path="res://Upgrades/HealthUpgradeHover.png" id="19_68ppd"]
+[ext_resource type="Texture2D" uid="uid://b481ys418gxbh" path="res://Upgrades/CritUpgrade.png" id="20_sgwaf"]
+[ext_resource type="Texture2D" uid="uid://dyx73pvmxy0sk" path="res://Upgrades/CritUpgradePressed.png" id="21_hnggk"]
+[ext_resource type="Texture2D" uid="uid://kciqotjtp5fm" path="res://Upgrades/CritUpgradeHover.png" id="22_0gt4n"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_w2twt"]
+resource_name = "DungeonAssets"
+texture = ExtResource("1_2r8qc")
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(1.4388695, -8, 8, -8, 8, 8, 1.2590103, 8)
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 0.71943474, -8, 0.71943474)
+2:0/0 = 0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 0.71943474, -8, 0.71943474)
+3:0/0 = 0
+3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 0.71943474, -8, 0.71943474)
+4:0/0 = 0
+4:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 0.71943474, -8, 0.71943474)
+0:1/0 = 0
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-0.35971832, -8, 8, -8, 8, 8, 0, 8)
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+4:1/0 = 0
+0:2/0 = 0
+0:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(1.4388695, -8, 8, -8, 8, 8, 1.2590103, 8)
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+4:2/0 = 0
+0:3/0 = 0
+0:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(1.4388695, -8, 8, -8, 8, 8, 1.2590103, 8)
+1:3/0 = 0
+2:3/0 = 0
+3:3/0 = 0
+4:3/0 = 0
+0:4/0 = 0
+0:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, 0, 0.5395756, 0.17985916, 0.17985725, -8, 8, -8)
+1:4/0 = 0
+1:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -1.4388695, -8, -8, 8, -8, 8, -1.2590103)
+2:4/0 = 0
+2:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -1.4388695, -8, -8, 8, -8, 8, -1.2590103)
+3:4/0 = 0
+3:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -1.4388695, -8, -8, 8, -8, 8, -1.2590103)
+4:4/0 = 0
+4:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -1.4388695, -8, -8, 8, -8, 8, -1.2590103)
+0:5/0 = 0
+1:5/0 = 0
+1:6/0 = 0
+0:6/0 = 0
+0:7/0 = 0
+1:7/0 = 0
+2:6/0 = 0
+3:6/0 = 0
+2:7/0 = 0
+1:8/0 = 0
+1:9/0 = 0
+0:9/0 = 0
+0:8/0 = 0
+2:8/0 = 0
+2:9/0 = 0
+3:9/0 = 0
+3:8/0 = 0
+4:8/0 = 0
+4:9/0 = 0
+5:9/0 = 0
+6:9/0 = 0
+7:9/0 = 0
+8:9/0 = 0
+8:8/0 = 0
+9:8/0 = 0
+7:8/0 = 0
+6:8/0 = 0
+5:8/0 = 0
+9:9/0 = 0
+9:7/0 = 0
+8:7/0 = 0
+7:7/0 = 0
+6:7/0 = 0
+5:7/0 = 0
+4:7/0 = 0
+3:7/0 = 0
+4:6/0 = 0
+5:6/0 = 0
+6:6/0 = 0
+7:6/0 = 0
+8:6/0 = 0
+9:6/0 = 0
+9:5/0 = 0
+7:5/0 = 0
+8:4/0 = 0
+8:5/0 = 0
+6:5/0 = 0
+6:4/0 = 0
+6:3/0 = 0
+7:3/0 = 0
+8:3/0 = 0
+9:3/0 = 0
+5:4/0 = 0
+5:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(0, -8, 0.17985916, -0.5395756, -8, -0.17985725, -8, -8)
+4:5/0 = 0
+3:5/0 = 0
+2:5/0 = 0
+5:5/0 = 0
+5:3/0 = 0
+5:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-1.4388695, 8, -8, 8, -8, -8, -1.2590103, -8)
+5:2/0 = 0
+5:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-1.4388695, 8, -8, 8, -8, -8, -1.2590103, -8)
+6:2/0 = 0
+7:2/0 = 0
+8:2/0 = 0
+9:2/0 = 0
+9:1/0 = 0
+8:1/0 = 0
+7:1/0 = 0
+6:1/0 = 0
+5:1/0 = 0
+5:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-1.4388695, 8, -8, 8, -8, -8, -1.2590103, -8)
+5:0/0 = 0
+5:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-1.4388695, 8, -8, 8, -8, -8, -1.2590103, -8)
+6:0/0 = 0
+7:0/0 = 0
+8:0/0 = 0
+9:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_tbiky"]
+physics_layer_0/collision_layer = 1
+physics_layer_0/collision_mask = 30
+sources/0 = SubResource("TileSetAtlasSource_w2twt")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_pw63i"]
+resource_name = "Floor"
+texture = ExtResource("1_2r8qc")
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+4:0/0 = 0
+5:0/0 = 0
+6:0/0 = 0
+7:0/0 = 0
+8:0/0 = 0
+9:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+4:1/0 = 0
+5:1/0 = 0
+6:1/0 = 0
+7:1/0 = 0
+8:1/0 = 0
+9:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+4:2/0 = 0
+5:2/0 = 0
+6:2/0 = 0
+7:2/0 = 0
+8:2/0 = 0
+9:2/0 = 0
+0:3/0 = 0
+1:3/0 = 0
+2:3/0 = 0
+3:3/0 = 0
+4:3/0 = 0
+5:3/0 = 0
+6:3/0 = 0
+7:3/0 = 0
+8:3/0 = 0
+9:3/0 = 0
+0:4/0 = 0
+1:4/0 = 0
+2:4/0 = 0
+3:4/0 = 0
+4:4/0 = 0
+5:4/0 = 0
+6:4/0 = 0
+7:4/0 = 0
+8:4/0 = 0
+9:4/0 = 0
+0:5/0 = 0
+1:5/0 = 0
+2:5/0 = 0
+3:5/0 = 0
+4:5/0 = 0
+5:5/0 = 0
+6:5/0 = 0
+7:5/0 = 0
+8:5/0 = 0
+9:5/0 = 0
+0:6/0 = 0
+1:6/0 = 0
+2:6/0 = 0
+3:6/0 = 0
+4:6/0 = 0
+5:6/0 = 0
+6:6/0 = 0
+7:6/0 = 0
+8:6/0 = 0
+9:6/0 = 0
+0:7/0 = 0
+1:7/0 = 0
+2:7/0 = 0
+3:7/0 = 0
+4:7/0 = 0
+5:7/0 = 0
+6:7/0 = 0
+7:7/0 = 0
+8:7/0 = 0
+9:7/0 = 0
+0:8/0 = 0
+1:8/0 = 0
+2:8/0 = 0
+3:8/0 = 0
+4:8/0 = 0
+5:8/0 = 0
+6:8/0 = 0
+7:8/0 = 0
+8:8/0 = 0
+9:8/0 = 0
+0:9/0 = 0
+1:9/0 = 0
+2:9/0 = 0
+3:9/0 = 0
+4:9/0 = 0
+5:9/0 = 0
+6:9/0 = 0
+7:9/0 = 0
+8:9/0 = 0
+9:9/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_m5rqy"]
+sources/0 = SubResource("TileSetAtlasSource_pw63i")
+
+[node name="SecondScene" type="Node2D" unique_id=586944173]
+
+[node name="Walls" type="TileMap" parent="." unique_id=854100433]
+scale = Vector2(3, 3)
+tile_set = SubResource("TileSet_tbiky")
+format = 2
+layer_0/name = "floor"
+layer_0/tile_data = PackedInt32Array(-393226, 0, 0, -393225, 65536, 0, -393224, 65536, 0, -393223, 131072, 0, -393222, 131072, 0, -393221, 196608, 0, -393220, 131072, 0, -393219, 131072, 0, -393218, 131072, 0, -393217, 65536, 0, -458752, 196608, 0, -458751, 262144, 0, -458750, 196608, 0, -458749, 262144, 0, -458748, 131072, 0, -458747, 196608, 0, -458746, 65536, 0, -458745, 65536, 0, -458744, 65536, 0, -458743, 65536, 0, -458742, 327680, 0, -393206, 327680, 1, -327670, 327680, 1, -262134, 327680, 2, -196598, 327680, 2, -65526, 524288, 7, -131062, 65536, 5, 10, 524288, 7, 65546, 65536, 805306373, 131082, 327680, 1, 196618, 327680, 1, 262154, 327680, 1, 327690, 327680, 0, 393226, 327680, 4, 393225, 262144, 4, 393224, 262144, 4, 393223, 196608, 4, 393222, 196608, 4, 393221, 262144, 4, 393220, 196608, 4, 393219, 196608, 4, 393218, 65536, 4, 393217, 65536, 4, 393216, 131072, 4, 458751, 131072, 4, 458750, 131072, 4, 458749, 65536, 4, 458748, 65536, 4, 458747, 65536, 4, 458746, 65536, 4, 458745, 196608, 4, 458744, 196608, 4, 458743, 196608, 4, 458742, 0, 4, 393206, 0, 3, 327670, 0, 2, 262134, 0, 2, 196598, 0, 2, 131062, 65536, 805306373, 65526, 524288, 7, -10, 524288, 7, -65546, 65536, 5, -131082, 0, 0, -196618, 0, 0, -262154, 0, 1, -327690, 0, 1)
+layer_1/name = "OuterWalls"
+
+[node name="floor" type="TileMap" parent="." unique_id=1854861744]
+scale = Vector2(3, 3)
+tile_set = SubResource("TileSet_m5rqy")
+format = 2
+layer_0/tile_data = PackedInt32Array(-458762, 524288, 7, -524298, 524288, 7, -524297, 524288, 7, -524296, 524288, 7, -524295, 524288, 7, -524294, 524288, 7, -524293, 524288, 7, -524292, 524288, 7, -524291, 524288, 7, -524290, 524288, 7, -524289, 524288, 7, -589824, 524288, 7, -589823, 524288, 7, -589822, 524288, 7, -589821, 524288, 7, -589820, 524288, 7, -589819, 524288, 7, -589818, 524288, 7, -589817, 524288, 7, -589816, 524288, 7, -589815, 524288, 7, -589814, 524288, 7, -589813, 524288, 7, -524277, 524288, 7, -458741, 524288, 7, -393205, 524288, 7, -327669, 524288, 7, -262133, 524288, 7, -196597, 524288, 7, -131061, 524288, 7, -65525, 524288, 7, 11, 524288, 7, 65547, 524288, 7, 131083, 524288, 7, 196619, 524288, 7, 262155, 524288, 7, 327691, 524288, 7, 393227, 524288, 7, 458763, 524288, 7, 524299, 524288, 7, 524298, 524288, 7, 524297, 524288, 7, 524296, 524288, 7, 524295, 524288, 7, 524294, 524288, 7, 458757, 524288, 7, 458756, 524288, 7, 458755, 524288, 7, 458754, 524288, 7, 458753, 524288, 7, 458752, 524288, 7, 524287, 524288, 7, 524286, 524288, 7, 589822, 524288, 7, 524292, 524288, 7, 524293, 524288, 7, 524291, 524288, 7, 524290, 524288, 7, 524289, 524288, 7, 524288, 524288, 7, 589823, 524288, 7, 589821, 524288, 7, 589820, 524288, 7, 589819, 524288, 7, 589818, 524288, 7, 589817, 524288, 7, 589816, 524288, 7, 589815, 524288, 7, 589814, 524288, 7, 589813, 524288, 7, 589812, 524288, 7, 589811, 524288, 7, 524275, 524288, 7, 458739, 524288, 7, 393203, 524288, 7, 327667, 524288, 7, 262131, 524288, 7, 262132, 524288, 7, 196596, 524288, 7, 131060, 524288, 7, 65524, 524288, 7, 65523, 524288, 7, 131059, 524288, 7, 196595, 524288, 7, -13, 524288, 7, -65549, 524288, 7, -131085, 524288, 7, -196621, 524288, 7, -262157, 524288, 7, -327693, 524288, 7, -393229, 524288, 7, -458765, 524288, 7, -524301, 524288, 7, -524300, 524288, 7, -524299, 524288, 7, -458758, 524288, 7, -458759, 524288, 7, -458760, 524288, 7, -458761, 524288, 7, -458757, 524288, 7, -458756, 524288, 7, -458755, 524288, 7, -458754, 524288, 7, -458753, 524288, 7, -524288, 524288, 7, -524287, 524288, 7, -524286, 524288, 7, -524285, 524288, 7, -524284, 524288, 7, -524283, 524288, 7, -524282, 524288, 7, -524281, 524288, 7, -524280, 524288, 7, -524279, 524288, 7, -524278, 524288, 7, 458741, 524288, 7, 393205, 524288, 7, 327669, 524288, 7, 262133, 524288, 7, 196597, 524288, 7, 131061, 524288, 7, 65525, 524288, 7, -11, 524288, 7, -65547, 524288, 7, -131083, 524288, 7, -196619, 524288, 7, -262155, 524288, 7, -327691, 524288, 7, -393227, 524288, 7, -458763, 524288, 7, -458764, 524288, 7, -393228, 524288, 7, -327692, 524288, 7, -262156, 524288, 7, -196620, 524288, 7, -131084, 524288, 7, -65548, 524288, 7, -12, 524288, 7, 327668, 524288, 7, 393204, 524288, 7, 458740, 524288, 7, 524276, 524288, 7, 524277, 524288, 7, 524278, 524288, 7, 524279, 524288, 7, 524280, 524288, 7, 524281, 524288, 7, 524282, 524288, 7, 524283, 524288, 7, 524284, 524288, 7, 524285, 524288, 7, 458758, 524288, 7, 458759, 524288, 7, 458760, 524288, 7, 458761, 524288, 7, 458762, 524288, 7, -327689, 65536, 1, -327688, 196608, 1, -327687, 196608, 1, -327686, 196608, 1, -327685, 131072, 1, -327684, 131072, 1, -327683, 131072, 1, -327682, 131072, 1, -327681, 131072, 1, -393216, 131072, 1, -393215, 131072, 1, -393214, 131072, 1, -393213, 131072, 1, -262153, 65536, 2, -262152, 589824, 7, -262151, 589824, 7, -262150, 589824, 7, -196615, 589824, 7, -196616, 589824, 7, -196617, 65536, 2, -131079, 589824, 7, -131080, 589824, 7, -131081, 65536, 2, -65544, 589824, 7, -65543, 589824, 7, -65545, 65536, 2, -7, 589824, 7, -8, 589824, 7, -9, 65536, 2, 65528, 589824, 7, 65527, 65536, 2, 65529, 589824, 7, 131063, 65536, 2, 196599, 65536, 2, 262135, 65536, 2, 327671, 65536, 2, 393207, 65536, 3, 131064, 589824, 7, 196600, 589824, 7, 262136, 589824, 7, 327672, 589824, 7, 393208, 196608, 3, 131065, 589824, 7, 196601, 589824, 7, 262137, 589824, 7, 327673, 589824, 7, 393209, 196608, 3, 262138, 589824, 7, 327674, 589824, 7, 393210, 196608, 3, 262139, 589824, 7, 327675, 589824, 7, 393211, 196608, 3, 262140, 589824, 7, 327676, 589824, 7, 393212, 196608, 3, 262141, 589824, 7, 327677, 589824, 7, 393213, 196608, 3, 262142, 589824, 7, 327678, 589824, 7, 393214, 131072, 3, 262143, 589824, 7, 327679, 589824, 7, 393215, 131072, 3, 196608, 589824, 7, 262144, 589824, 7, 327680, 131072, 3, 196609, 589824, 7, 262145, 589824, 7, 327681, 196608, 3, 196610, 589824, 7, 262146, 589824, 7, 327682, 131072, 3, 196611, 589824, 7, 262147, 589824, 7, 327683, 131072, 3, 196612, 589824, 7, 262148, 589824, 7, 327684, 131072, 3, 196613, 589824, 7, 262149, 589824, 7, 327685, 196608, 3, 196614, 589824, 7, 262150, 589824, 7, 327686, 196608, 3, 196615, 589824, 7, 262151, 589824, 7, 327687, 196608, 3, 196616, 589824, 7, 262152, 589824, 7, 327688, 196608, 3, 196617, 262144, 2, 262153, 262144, 2, 327689, 262144, 3, -393210, 131072, 1, -327674, 589824, 7, -262138, 589824, 7, -196602, 589824, 7, -131066, 589824, 7, -65530, 589824, 7, 6, 589824, 7, 65542, 589824, 7, 131078, 589824, 7, -393209, 131072, 1, -327673, 589824, 7, -262137, 589824, 7, -196601, 589824, 7, -131065, 589824, 7, -65529, 589824, 7, 7, 589824, 7, 65543, 589824, 7, 131079, 589824, 7, -393208, 131072, 1, -327672, 589824, 7, -262136, 589824, 7, -196600, 589824, 7, -131064, 589824, 7, -65528, 589824, 7, 8, 589824, 7, 65544, 589824, 7, 131080, 589824, 7, -393207, 262144, 1, -327671, 262144, 2, -262135, 262144, 2, -196599, 262144, 2, -131063, 262144, 2, -65527, 262144, 2, 9, 262144, 2, 65545, 262144, 2, 131081, 262144, 2, -196614, 589824, 7, -262149, 589824, 7, -196613, 589824, 7, -262148, 589824, 7, -196612, 589824, 7, -262147, 589824, 7, -196611, 589824, 7, -262146, 589824, 7, -196610, 589824, 7, -262145, 589824, 7, -196609, 589824, 7, -327680, 589824, 7, -262144, 589824, 7, -327679, 589824, 7, -262143, 589824, 7, -327678, 589824, 7, -262142, 589824, 7, -327677, 589824, 7, -262141, 589824, 7, -393212, 131072, 1, -327676, 589824, 7, -262140, 589824, 7, -393211, 131072, 1, -327675, 589824, 7, -262139, 589824, 7, -131078, 589824, 7, -131077, 589824, 7, -131076, 589824, 7, -131075, 589824, 7, -131074, 589824, 7, -131073, 589824, 7, -196608, 589824, 7, -196607, 589824, 7, -196606, 589824, 7, -196605, 589824, 7, -196604, 589824, 7, -196603, 589824, 7, -131067, 589824, 7, -131068, 589824, 7, -131069, 589824, 7, -131070, 589824, 7, -131071, 589824, 7, -131072, 589824, 7, -65537, 589824, 7, -65538, 589824, 7, -65539, 589824, 7, -65540, 589824, 7, -65541, 589824, 7, -65542, 589824, 7, 131071, 589824, 7, 65535, 589824, 7, -1, 589824, 7, -2, 589824, 7, -3, 589824, 7, -4, 589824, 7, -5, 589824, 7, -6, 589824, 7, 65530, 589824, 7, 131066, 589824, 7, 196602, 589824, 7, 196603, 589824, 7, 131067, 589824, 7, 65531, 589824, 7, 65532, 589824, 7, 131068, 589824, 7, 196604, 589824, 7, 196605, 589824, 7, 131069, 589824, 7, 65533, 589824, 7, 65534, 589824, 7, 131070, 589824, 7, 196606, 589824, 7, 196607, 589824, 7, 131072, 589824, 7, 65536, 589824, 7, 0, 589824, 7, -65536, 589824, 7, -65535, 589824, 7, 1, 589824, 7, 65537, 589824, 7, 131073, 589824, 7, 131074, 589824, 7, 65538, 589824, 7, 2, 589824, 7, -65534, 589824, 7, -65533, 589824, 7, 3, 589824, 7, 65539, 589824, 7, 131075, 589824, 7, 131076, 589824, 7, 65540, 589824, 7, 4, 589824, 7, -65532, 589824, 7, -65531, 589824, 7, 5, 589824, 7, 65541, 589824, 7, 131077, 589824, 7)
+
+[node name="Totem" parent="." unique_id=455414437 instance=ExtResource("3_wjajp")]
+process_mode = 3
+position = Vector2(0, -6)
+scale = Vector2(2, 2)
+
+[node name="Enemies" type="Node2D" parent="." unique_id=2123623359]
+position = Vector2(234, 8)
+scale = Vector2(2, 2)
+
+[node name="BasicEnemy" parent="Enemies" unique_id=221355594 instance=ExtResource("4_fhinn")]
+position = Vector2(5, -30)
+scale = Vector2(1, 1)
+
+[node name="BasicEnemy2" parent="Enemies" unique_id=1681853859 instance=ExtResource("4_fhinn")]
+position = Vector2(2.5, 41.5)
+scale = Vector2(1, 1)
+
+[node name="HealthBar" type="CanvasLayer" parent="." unique_id=2126795562]
+visible = false
+
+[node name="HealthBar" type="TextureProgressBar" parent="HealthBar" unique_id=593294568]
+offset_left = 30.0
+offset_top = 90.0
+offset_right = 230.0
+offset_bottom = 120.0
+scale = Vector2(2, -2)
+value = 100.0
+texture_under = ExtResource("5_3crxd")
+texture_over = ExtResource("5_3crxd")
+texture_progress = ExtResource("6_yqwjn")
+texture_progress_offset = Vector2(47, 0)
+script = ExtResource("7_3t8ta")
+
+[node name="EscapeMenuOverlay" type="CanvasLayer" parent="." unique_id=1798002437]
+layer = 9
+visible = false
+script = ExtResource("8_0mc3j")
+
+[node name="DarkOverlay" type="ColorRect" parent="EscapeMenuOverlay" unique_id=1310384806]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.49019608)
+
+[node name="MenuButtons" type="VBoxContainer" parent="EscapeMenuOverlay/DarkOverlay" unique_id=1507626411]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -193.0
+offset_top = -297.0
+offset_right = -33.0
+offset_bottom = -60.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(2.5, 2.5)
+theme_override_constants/separation = 15
+alignment = 1
+
+[node name="ContinueButton" type="TextureButton" parent="EscapeMenuOverlay/DarkOverlay/MenuButtons" unique_id=2111138424]
+layout_mode = 2
+texture_normal = ExtResource("9_b2t02")
+texture_pressed = ExtResource("10_8xnvn")
+texture_hover = ExtResource("11_o7x4o")
+texture_disabled = ExtResource("10_8xnvn")
+
+[node name="ContinueLabel" type="Label" parent="EscapeMenuOverlay/DarkOverlay/MenuButtons/ContinueButton" unique_id=791331590]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -26.0
+offset_top = -8.0
+offset_right = 26.0
+offset_bottom = 8.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("12_r1wo0")
+theme_override_font_sizes/font_size = 32
+text = "Continue"
+
+[node name="SettingsButton" type="TextureButton" parent="EscapeMenuOverlay/DarkOverlay/MenuButtons" unique_id=195908240]
+layout_mode = 2
+texture_normal = ExtResource("9_b2t02")
+texture_pressed = ExtResource("10_8xnvn")
+texture_hover = ExtResource("11_o7x4o")
+texture_disabled = ExtResource("10_8xnvn")
+
+[node name="SettingsLabel" type="Label" parent="EscapeMenuOverlay/DarkOverlay/MenuButtons/SettingsButton" unique_id=631395913]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -24.0
+offset_top = -11.5
+offset_right = 24.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("12_r1wo0")
+theme_override_font_sizes/font_size = 32
+text = "Settings"
+
+[node name="MainMenuButton" type="TextureButton" parent="EscapeMenuOverlay/DarkOverlay/MenuButtons" unique_id=689983591]
+layout_mode = 2
+texture_normal = ExtResource("9_b2t02")
+texture_pressed = ExtResource("10_8xnvn")
+texture_hover = ExtResource("11_o7x4o")
+texture_disabled = ExtResource("10_8xnvn")
+
+[node name="MainMenuLabel" type="Label" parent="EscapeMenuOverlay/DarkOverlay/MenuButtons/MainMenuButton" unique_id=366826090]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -34.5
+offset_top = -8.0
+offset_right = 34.5
+offset_bottom = 8.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("12_r1wo0")
+theme_override_font_sizes/font_size = 32
+text = "Main Menu"
+
+[node name="QuitButton" type="TextureButton" parent="EscapeMenuOverlay/DarkOverlay/MenuButtons" unique_id=1553153482]
+layout_mode = 2
+texture_normal = ExtResource("9_b2t02")
+texture_pressed = ExtResource("10_8xnvn")
+texture_hover = ExtResource("11_o7x4o")
+texture_disabled = ExtResource("10_8xnvn")
+
+[node name="QuitLabel" type="Label" parent="EscapeMenuOverlay/DarkOverlay/MenuButtons/QuitButton" unique_id=752628437]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -13.0
+offset_top = -8.0
+offset_right = 13.0
+offset_bottom = 8.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("12_r1wo0")
+theme_override_font_sizes/font_size = 32
+text = "Quit"
+
+[node name="PauseTitle" type="Label" parent="EscapeMenuOverlay/DarkOverlay" unique_id=2091455201]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -144.0
+offset_top = 53.0
+offset_right = 144.0
+offset_bottom = 181.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("12_r1wo0")
+theme_override_font_sizes/font_size = 128
+text = "Paused"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="UpgradeMenu" type="CanvasLayer" parent="." unique_id=1219206645]
+layer = 10
+visible = false
+script = ExtResource("13_h6x66")
+
+[node name="DarkOverlay" type="ColorRect" parent="UpgradeMenu" unique_id=1444328692]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.627451)
+
+[node name="UpgradeTitle" type="Label" parent="UpgradeMenu/DarkOverlay" unique_id=671683376]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -144.0
+offset_top = 53.0
+offset_right = 144.0
+offset_bottom = 181.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("12_r1wo0")
+theme_override_font_sizes/font_size = 128
+text = "Upgrades"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="UpgradeButtons" type="HBoxContainer" parent="UpgradeMenu/DarkOverlay" unique_id=462787498]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -698.0
+offset_top = -244.0
+offset_right = -420.0
+offset_bottom = -104.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(5, 5)
+
+[node name="AttackUpgrade" type="TextureButton" parent="UpgradeMenu/DarkOverlay/UpgradeButtons" unique_id=1681062410]
+texture_filter = 1
+layout_mode = 2
+texture_normal = ExtResource("14_0bc0m")
+texture_pressed = ExtResource("15_wx7uu")
+texture_hover = ExtResource("16_h2e8y")
+texture_disabled = ExtResource("15_wx7uu")
+
+[node name="AttackTitle" type="Label" parent="UpgradeMenu/DarkOverlay/UpgradeButtons/AttackUpgrade" unique_id=532258888]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -24.000002
+offset_top = 4.4
+offset_right = 25.0
+offset_bottom = 39.4
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("12_r1wo0")
+theme_override_font_sizes/font_size = 16
+text = "Increase
+Attack"
+horizontal_alignment = 1
+
+[node name="AttackDescription" type="Label" parent="UpgradeMenu/DarkOverlay/UpgradeButtons/AttackUpgrade" unique_id=2096840537]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -38.0
+offset_top = -26.600006
+offset_right = 38.0
+offset_bottom = -7.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_fonts/font = ExtResource("12_r1wo0")
+theme_override_font_sizes/font_size = 16
+text = "Attack +25%"
+horizontal_alignment = 1
+
+[node name="HealthUpgrade" type="TextureButton" parent="UpgradeMenu/DarkOverlay/UpgradeButtons" unique_id=74007702]
+layout_mode = 2
+texture_normal = ExtResource("17_6s31h")
+texture_pressed = ExtResource("18_b8ep8")
+texture_hover = ExtResource("19_68ppd")
+texture_disabled = ExtResource("18_b8ep8")
+
+[node name="HealthTitle" type="Label" parent="UpgradeMenu/DarkOverlay/UpgradeButtons/HealthUpgrade" unique_id=1828357301]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -24.5
+offset_top = 4.2
+offset_right = 24.5
+offset_bottom = 39.2
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("12_r1wo0")
+text = "Increase
+Health"
+horizontal_alignment = 1
+
+[node name="HealthDescription" type="Label" parent="UpgradeMenu/DarkOverlay/UpgradeButtons/HealthUpgrade" unique_id=587357719]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -37.0
+offset_top = -27.200012
+offset_right = 37.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_fonts/font = ExtResource("12_r1wo0")
+text = "Health +25%"
+
+[node name="CritUpgrade" type="TextureButton" parent="UpgradeMenu/DarkOverlay/UpgradeButtons" unique_id=1189901754]
+layout_mode = 2
+texture_normal = ExtResource("20_sgwaf")
+texture_pressed = ExtResource("21_hnggk")
+texture_hover = ExtResource("22_0gt4n")
+texture_disabled = ExtResource("21_hnggk")
+
+[node name="CritTitle" type="Label" parent="UpgradeMenu/DarkOverlay/UpgradeButtons/CritUpgrade" unique_id=359954965]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -25.5
+offset_top = 4.7999997
+offset_right = 25.5
+offset_bottom = 39.8
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("12_r1wo0")
+text = "Upgrade
+Criticals"
+horizontal_alignment = 1
+
+[node name="CritDescription" type="Label" parent="UpgradeMenu/DarkOverlay/UpgradeButtons/CritUpgrade" unique_id=834732935]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -41.0
+offset_top = -43.200012
+offset_right = 41.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_fonts/font = ExtResource("12_r1wo0")
+text = "Chance +10%
+Damage +25%"
+horizontal_alignment = 1
+
+[connection signal="pressed" from="EscapeMenuOverlay/DarkOverlay/MenuButtons/ContinueButton" to="EscapeMenuOverlay" method="_on_continue_button_pressed"]
+[connection signal="pressed" from="EscapeMenuOverlay/DarkOverlay/MenuButtons/SettingsButton" to="EscapeMenuOverlay" method="_on_settings_button_pressed"]
+[connection signal="pressed" from="EscapeMenuOverlay/DarkOverlay/MenuButtons/MainMenuButton" to="EscapeMenuOverlay" method="_on_main_menu_button_pressed"]
+[connection signal="pressed" from="EscapeMenuOverlay/DarkOverlay/MenuButtons/QuitButton" to="EscapeMenuOverlay" method="_on_quit_button_pressed"]
+[connection signal="pressed" from="UpgradeMenu/DarkOverlay/UpgradeButtons/AttackUpgrade" to="UpgradeMenu" method="_on_attack_upgrade_pressed"]
+[connection signal="pressed" from="UpgradeMenu/DarkOverlay/UpgradeButtons/HealthUpgrade" to="UpgradeMenu" method="_on_health_upgrade_pressed"]
+[connection signal="pressed" from="UpgradeMenu/DarkOverlay/UpgradeButtons/CritUpgrade" to="UpgradeMenu" method="_on_crit_upgrade_pressed"]
+
+[editable path="Totem"]

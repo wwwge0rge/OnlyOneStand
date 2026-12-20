@@ -23,9 +23,6 @@
 [ext_resource type="Texture2D" uid="uid://dyx73pvmxy0sk" path="res://Upgrades/CritUpgradePressed.png" id="20_k3g67"]
 [ext_resource type="Texture2D" uid="uid://kciqotjtp5fm" path="res://Upgrades/CritUpgradeHover.png" id="21_4bgka"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4opa"]
-size = Vector2(640, 320)
-
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_w2twt"]
 resource_name = "DungeonAssets"
 texture = ExtResource("1_w2twt")
@@ -260,13 +257,6 @@ sources/0 = SubResource("TileSetAtlasSource_pw63i")
 
 [node name="MainScene" type="Node2D" unique_id=586944173]
 
-[node name="Area2D" type="Area2D" parent="." unique_id=553713986]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1401179626]
-shape = SubResource("RectangleShape2D_g4opa")
-disabled = true
-debug_color = Color(0.3701477, 0.47819126, 1, 0.41960785)
-
 [node name="Walls" type="TileMap" parent="." unique_id=854100433]
 scale = Vector2(3, 3)
 tile_set = SubResource("TileSet_tbiky")
@@ -304,6 +294,7 @@ position = Vector2(2.5, 41.5)
 scale = Vector2(1, 1)
 
 [node name="HealthBar" type="CanvasLayer" parent="." unique_id=2126795562]
+visible = false
 
 [node name="HealthBar" type="TextureProgressBar" parent="HealthBar" unique_id=593294568]
 offset_left = 30.0
@@ -320,6 +311,7 @@ script = ExtResource("5_gubc5")
 
 [node name="EscapeMenuOverlay" type="CanvasLayer" parent="." unique_id=1798002437]
 layer = 9
+visible = false
 script = ExtResource("8_mngbo")
 
 [node name="DarkOverlay" type="ColorRect" parent="EscapeMenuOverlay" unique_id=1310384806]
@@ -461,6 +453,7 @@ vertical_alignment = 1
 
 [node name="UpgradeMenu" type="CanvasLayer" parent="." unique_id=1219206645]
 layer = 10
+visible = false
 script = ExtResource("13_58gk3")
 
 [node name="DarkOverlay" type="ColorRect" parent="UpgradeMenu" unique_id=1444328692]
@@ -629,5 +622,4 @@ horizontal_alignment = 1
 [connection signal="pressed" from="UpgradeMenu/DarkOverlay/UpgradeButtons/HealthUpgrade" to="UpgradeMenu" method="_on_health_upgrade_pressed"]
 [connection signal="pressed" from="UpgradeMenu/DarkOverlay/UpgradeButtons/CritUpgrade" to="UpgradeMenu" method="_on_crit_upgrade_pressed"]
 
-[editable path="Samurai"]
 [editable path="Totem"]

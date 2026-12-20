@@ -5,7 +5,7 @@ const DamageNumber = preload("res://scenes/DamageNumber.tscn")
 @onready var target_body: StaticBody2D = get_parent().get_parent().get_node_or_null("Totem") as StaticBody2D
 @onready var player_node:CharacterBody2D=get_parent().get_parent().get_node("Samurai")
 
-var damage=2
+var damage=10
 var player_in_hitbox:bool=false
 var speed:float = 60
 var InEnemyRange:bool=false 
