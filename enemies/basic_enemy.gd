@@ -1,4 +1,7 @@
 extends CharacterBody2D
+
+const DamageNumber = preload("res://scenes/DamageNumber.tscn")
+
 @onready var target_body: StaticBody2D = get_parent().get_parent().get_node_or_null("Totem") as StaticBody2D
 @onready var player_node:CharacterBody2D=get_parent().get_parent().get_node("Samurai")
 
@@ -41,6 +44,12 @@ func _on_detection_area_body_exited(body: Node2D) -> void:
 
 func gotHit(damage):
 	print("gotten hit")
+	
+	var number = DamageNumber.instantiate()
+	get_tree().current_scene.add_child(number)
+	number.global_position = global_position + Vector2(0,-30)
+	number.show_damage(damage)
+	
 	currentHealth-=damage
 	print(currentHealth)
 	if currentHealth<=0:

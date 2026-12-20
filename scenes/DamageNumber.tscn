@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://bx3o581x1hwfu"]
+
+[ext_resource type="Script" uid="uid://cu2rcubjky0m" path="res://scenes/damage_number.gd" id="1_5t1lh"]
+[ext_resource type="FontFile" uid="uid://b0fqmwwj2b2rw" path="res://Alkhemikal.ttf" id="2_u56du"]
+
+[node name="DamageNumber" type="Node2D" unique_id=677857889]
+script = ExtResource("1_5t1lh")
+
+[node name="Label" type="Label" parent="." unique_id=1105551447]
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_colors/font_color = Color(0.8492183, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_u56du")
+theme_override_font_sizes/font_size = 16
+text = "10"
+horizontal_alignment = 1
+vertical_alignment = 1

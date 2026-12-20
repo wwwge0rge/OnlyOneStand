@@ -16,3 +16,6 @@ func calculate_damage(base_damage: int, PlayerCritRate: float, PlayerCritDamage:
 	return base_damage
 
 var PlayerFinalDamage=calculate_damage(PlayerBaseDamage,PlayerCritRate,PlayerCritDamage)
+
+func get_final_damage() -> int:
+	return int(calculate_damage(PlayerBaseDamage,PlayerCritRate,PlayerCritDamage))

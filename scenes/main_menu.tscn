@@ -1,0 +1,154 @@
+[gd_scene format=3 uid="uid://pxehv21d0lbf"]
+
+[ext_resource type="Texture2D" uid="uid://evrklcbclgs" path="res://image.png" id="1_l6cm7"]
+[ext_resource type="Script" uid="uid://3x4oipeu4vbw" path="res://scenes/main_menu.gd" id="1_rtw2f"]
+[ext_resource type="FontFile" uid="uid://b0fqmwwj2b2rw" path="res://Alkhemikal.ttf" id="2_ekxnf"]
+[ext_resource type="Texture2D" uid="uid://d3uosrg4n05t1" path="res://Buttons/Button.png" id="3_8ln24"]
+[ext_resource type="Texture2D" uid="uid://0egva3u22kmm" path="res://Buttons/Pressed.png" id="4_rtw2f"]
+[ext_resource type="Texture2D" uid="uid://cspekmqpint4p" path="res://Buttons/Hover.png" id="5_oa1go"]
+
+[node name="MainMenu" type="Control" unique_id=281637]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_rtw2f")
+
+[node name="Background" type="TextureRect" parent="." unique_id=1454175586]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_l6cm7")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Buttons" type="VBoxContainer" parent="." unique_id=1851817274]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 371.0
+offset_top = -141.0
+offset_right = 531.0
+offset_bottom = 9.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(2.5, 2.5)
+theme_override_constants/separation = 3
+alignment = 1
+
+[node name="PlayButton" type="TextureButton" parent="Buttons" unique_id=949050110]
+layout_mode = 2
+texture_normal = ExtResource("3_8ln24")
+texture_pressed = ExtResource("4_rtw2f")
+texture_hover = ExtResource("5_oa1go")
+texture_disabled = ExtResource("4_rtw2f")
+
+[node name="PlayLabel" type="Label" parent="Buttons/PlayButton" unique_id=10286412]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_ekxnf")
+theme_override_font_sizes/font_size = 32
+text = "Play"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SettingsButton" type="TextureButton" parent="Buttons" unique_id=1949483785]
+layout_mode = 2
+texture_normal = ExtResource("3_8ln24")
+texture_pressed = ExtResource("4_rtw2f")
+texture_hover = ExtResource("5_oa1go")
+texture_disabled = ExtResource("4_rtw2f")
+
+[node name="SettingsLabel" type="Label" parent="Buttons/SettingsButton" unique_id=1251354614]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_ekxnf")
+theme_override_font_sizes/font_size = 32
+text = "Settings"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="QuitButton" type="TextureButton" parent="Buttons" unique_id=1666251232]
+layout_mode = 2
+texture_normal = ExtResource("3_8ln24")
+texture_pressed = ExtResource("4_rtw2f")
+texture_hover = ExtResource("5_oa1go")
+texture_disabled = ExtResource("4_rtw2f")
+
+[node name="QuitLabel" type="Label" parent="Buttons/QuitButton" unique_id=363487757]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_ekxnf")
+theme_override_font_sizes/font_size = 32
+text = "Quit"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Title" type="VBoxContainer" parent="." unique_id=37528849]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -834.0
+offset_top = -167.0
+offset_right = -634.0
+offset_bottom = 33.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(2, 2)
+
+[node name="OnlyLabel" type="Label" parent="Title" unique_id=1728264685]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 1
+theme_override_colors/font_color = Color(0.7471301, 0.44415498, 0.1968073, 1)
+theme_override_fonts/font = ExtResource("2_ekxnf")
+theme_override_font_sizes/font_size = 64
+text = "Only"
+horizontal_alignment = 1
+
+[node name="OneLabel" type="Label" parent="Title" unique_id=898110462]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 1
+theme_override_colors/font_color = Color(0.7471301, 0.44415498, 0.1968073, 1)
+theme_override_fonts/font = ExtResource("2_ekxnf")
+theme_override_font_sizes/font_size = 64
+text = "One"
+horizontal_alignment = 1
+
+[node name="StandLabel" type="Label" parent="Title" unique_id=361006923]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 1
+theme_override_colors/font_color = Color(0.7471301, 0.44415498, 0.1968073, 1)
+theme_override_fonts/font = ExtResource("2_ekxnf")
+theme_override_font_sizes/font_size = 64
+text = "Stand"
+horizontal_alignment = 1
+
+[connection signal="pressed" from="Buttons/PlayButton" to="." method="_on_play_button_pressed"]
+[connection signal="pressed" from="Buttons/SettingsButton" to="." method="_on_settings_button_pressed"]
+[connection signal="pressed" from="Buttons/QuitButton" to="." method="_on_quit_button_pressed"]
