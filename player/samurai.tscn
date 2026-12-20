@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://wgxmfaq77ior" path="res://player/samurai.gd" id="1_1yf1h"]
 [ext_resource type="Texture2D" uid="uid://djm2dy4uf4oxs" path="res://DarkSamurai (64x64).png" id="2_n2yf0"]
+[ext_resource type="AudioStream" uid="uid://c3yspyb22c3yp" path="res://sound effects/grunt_02.ogg" id="3_1kda1"]
+[ext_resource type="AudioStream" uid="uid://s28vok1qit1o" path="res://sound effects/sword_swing_01.ogg" id="4_tmstu"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_n2yf0"]
 radius = 4.0
@@ -306,6 +308,12 @@ region_rect = Rect2(64, 384, 64, 64)
 
 [node name="Timer" type="Timer" parent="." unique_id=1138035176]
 wait_time = 0.2
+
+[node name="gettinghitsound" type="AudioStreamPlayer2D" parent="." unique_id=1976729114]
+stream = ExtResource("3_1kda1")
+
+[node name="BasicAttack" type="AudioStreamPlayer2D" parent="." unique_id=1387207312]
+stream = ExtResource("4_tmstu")
 
 [connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
 [connection signal="body_entered" from="AttackArea" to="." method="_on_attack_area_body_entered"]

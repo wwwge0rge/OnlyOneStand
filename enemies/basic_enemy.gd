@@ -53,6 +53,7 @@ func gotHit(damage):
 	currentHealth-=damage
 	print(currentHealth)
 	if currentHealth<=0:
+		GlobalVar.Playerkills += 1
 		queue_free()
 
 

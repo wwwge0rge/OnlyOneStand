@@ -21,6 +21,7 @@
 [ext_resource type="Texture2D" uid="uid://b481ys418gxbh" path="res://Upgrades/CritUpgrade.png" id="20_sgwaf"]
 [ext_resource type="Texture2D" uid="uid://dyx73pvmxy0sk" path="res://Upgrades/CritUpgradePressed.png" id="21_hnggk"]
 [ext_resource type="Texture2D" uid="uid://kciqotjtp5fm" path="res://Upgrades/CritUpgradeHover.png" id="22_0gt4n"]
+[ext_resource type="PackedScene" uid="uid://d117k52dsd8jx" path="res://player/samurai.tscn" id="22_2r8qc"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_w2twt"]
 resource_name = "DungeonAssets"
@@ -275,20 +276,20 @@ process_mode = 3
 position = Vector2(0, -6)
 scale = Vector2(2, 2)
 
+[node name="Samurai" parent="." unique_id=630314487 instance=ExtResource("22_2r8qc")]
+position = Vector2(-108, -10)
+
 [node name="Enemies" type="Node2D" parent="." unique_id=2123623359]
 position = Vector2(234, 8)
 scale = Vector2(2, 2)
 
 [node name="BasicEnemy" parent="Enemies" unique_id=221355594 instance=ExtResource("4_fhinn")]
 position = Vector2(5, -30)
-scale = Vector2(1, 1)
 
 [node name="BasicEnemy2" parent="Enemies" unique_id=1681853859 instance=ExtResource("4_fhinn")]
 position = Vector2(2.5, 41.5)
-scale = Vector2(1, 1)
 
 [node name="HealthBar" type="CanvasLayer" parent="." unique_id=2126795562]
-visible = false
 
 [node name="HealthBar" type="TextureProgressBar" parent="HealthBar" unique_id=593294568]
 offset_left = 30.0
@@ -305,7 +306,6 @@ script = ExtResource("7_3t8ta")
 
 [node name="EscapeMenuOverlay" type="CanvasLayer" parent="." unique_id=1798002437]
 layer = 9
-visible = false
 script = ExtResource("8_0mc3j")
 
 [node name="DarkOverlay" type="ColorRect" parent="EscapeMenuOverlay" unique_id=1310384806]
@@ -447,7 +447,6 @@ vertical_alignment = 1
 
 [node name="UpgradeMenu" type="CanvasLayer" parent="." unique_id=1219206645]
 layer = 10
-visible = false
 script = ExtResource("13_h6x66")
 
 [node name="DarkOverlay" type="ColorRect" parent="UpgradeMenu" unique_id=1444328692]

@@ -1,7 +1,7 @@
 extends Node
 
 
-
+var Playerkills :int = 0
 var PlayerBaseDamage:int=10
 var PlayerMaxHealth:int=100
 var PlayerCurrentHealth:int=PlayerMaxHealth

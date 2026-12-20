@@ -1,6 +1,9 @@
 extends CharacterBody2D
 
 @onready var enemies: Node2D = $"../Enemies"
+@onready var gettinghitsound: AudioStreamPlayer2D = $gettinghitsound
+@onready var basic_attack: AudioStreamPlayer2D = $BasicAttack
+
 
 const SPEED = 300.0
 var isAttacking = false
@@ -12,6 +15,12 @@ func get_input():
 	velocity = input_direction * SPEED
 
 func _physics_process(_delta):
+	#change scenary
+	#if GlobalVar.Playerkills >=10:
+	#	get_tree().paused = false
+	#	get_tree().change_scene_to_file("res://scenes/second_scene.tscn")
+	#	return
+	
 	if isDead: return
 	
 	# Check to see if character is running or idle
@@ -32,10 +41,10 @@ func _physics_process(_delta):
 			$AttackArea/CollisionShape2D.position.x = -20
 	
 	if Input.is_action_just_pressed("Attack"):
+		basic_attack.play()
 		$AttackArea/CollisionShape2D.disabled = false
 		$AnimatedSprite2D.play("attack")
 		isAttacking = true
-	
 	# Check for direction to move
 	get_input()
 	move_and_slide()
@@ -58,6 +67,7 @@ func playerGotHit(dmg):
 	$AnimatedSprite2D.visible=true
 	GlobalVar.PlayerCurrentHealth-=dmg
 	print(GlobalVar.PlayerCurrentHealth)
+	gettinghitsound.play()
 	if GlobalVar.PlayerCurrentHealth<=0 and not isDead:
 		die()
 
